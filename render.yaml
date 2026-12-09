@@ -1,0 +1,39 @@
+services:
+  - type: web
+    name: btch12-sql-gateway
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /sqlGateway
+    envVars:
+      - key: PORT
+        value: 8080
+      - key: DB_HOST
+        fromDatabase:
+          name: btch12-postgres
+          property: host
+      - key: DB_PORT
+        fromDatabase:
+          name: btch12-postgres
+          property: port
+      - key: DB_NAME
+        fromDatabase:
+          name: btch12-postgres
+          property: database
+      - key: DB_USER
+        fromDatabase:
+          name: btch12-postgres
+          property: user
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: btch12-postgres
+          property: password
+
+databases:
+  - name: btch12-postgres
+    plan: free
+    region: singapore
+    databaseName: btch12
+    user: btch12_user
+    ipAllowList: []
