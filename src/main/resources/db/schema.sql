@@ -6,6 +6,6 @@ CREATE TABLE users (
 );
 
 INSERT INTO users (email, first_name, last_name) VALUES
-    ('john@example.com', 'John', 'Smith'),
-    ('andrea@example.com', 'Andrea', 'Steelman'),
-    ('joel@example.com', 'Joel', 'Murach');
+    ('williamng@example.com', 'William', 'Nguyen'),
+    ('andree@example.com', 'Andree', 'Righthand'),
+    ('bray@example.com', 'Bao', 'Chan');
